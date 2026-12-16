@@ -1,0 +1,38 @@
+/ {
+	traffic_leds{
+		compatible = "gpio-leds";
+
+		led_red_car: led_red_car{
+			gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+			label = "Car red led";
+		};
+
+		led_yellow_car: led_yellow_car{
+			gpios = <&gpio1 3 GPIO_ACTIVE_HIGH>;
+			label = "Car yellow led";
+		};
+
+		led_green_car: led_green_car{
+			gpios = <&gpio1 4 GPIO_ACTIVE_HIGH>;
+			label = "Car green led";
+		};
+
+		led_red_ped: led_red_ped{
+			gpios = <&gpio1 5 GPIO_ACTIVE_HIGH>;
+			label = "Pedestrian red led";
+		};
+
+		led_green_ped: led_green_ped{
+			gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+			label = "Pedestrian green led";
+		};
+	};
+
+	aliases{
+		car-red = &led_red_car;
+		car-yellow = &led_yellow_car;
+		car-green = &led_green_car;
+		ped-red = &led_red_ped;
+		ped-green = &led_green_ped;
+	};
+};
