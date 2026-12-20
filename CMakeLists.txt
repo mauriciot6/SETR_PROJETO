@@ -4,4 +4,5 @@ project(SETR_Project)
 target_sources(app PRIVATE 
     src/main.c
     src/fsm.c
+    src/led.c
 )
