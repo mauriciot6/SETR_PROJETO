@@ -12,7 +12,7 @@
 #define PED_GREEN_NODE  DT_ALIAS(ped_green)
 
 static const struct gpio_dt_spec leds[] = {
-    GPIO_DT_SPEC_GET(CAR_RED_NODE, gpios),
+    GPIO_DT_SPEC_GET(CAR_RED_NODE, gpios), 
     GPIO_DT_SPEC_GET(CAR_YELLOW_NODE, gpios),
     GPIO_DT_SPEC_GET(CAR_GREEN_NODE, gpios),
     GPIO_DT_SPEC_GET(PED_RED_NODE, gpios),
