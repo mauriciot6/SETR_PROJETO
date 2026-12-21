@@ -1,5 +1,5 @@
 #ifndef FSM_H
-#define FSH_H
+#define FSM_H
 
 #include <stdint.h>         /*library for the use of uint32_t*/
 

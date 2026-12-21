@@ -3,6 +3,7 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(SETR_Project)
 target_sources(app PRIVATE 
     src/fsm.c
+    src/led.c
     src/controller.c
     src/main.c
 )
