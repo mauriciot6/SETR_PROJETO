@@ -9,9 +9,12 @@
 /*Define the current_state variable to save the current state*/
 static enum traffic_state current_state;        
 
+/*--------------------------------SEMAPHORE----------------------------------------------*/
 /*Define binary semaphore*/
 K_SEM_DEFINE(state_semaphore, 0, 1);
+/*---------------------------------------------------------------------------------------*/
 
+/*-------------------------------STATE TIMER --------------------------------------------*/
 /*timer_state expiry function*/
 static void state_timer_expiry(struct k_timer *timer){
     k_sem_give(&state_semaphore);               /*add one token (0 -> 1) to wake up the controller thread */
@@ -19,14 +22,8 @@ static void state_timer_expiry(struct k_timer *timer){
 
 /*Define and initialize a timer*/
 K_TIMER_DEFINE(state_timer, state_timer_expiry, NULL);
+/*--------------------------------------------------------------------------------------------------*/
 
-/*timer_blink expiry function*/
- static void state_timer_expiry(struct k_timer *timer){
-    led_ped_blink_toggle();               /*add one token (0 -> 1) to wake up the controller thread */
-}
-
-/*Define and initialize a timer_blink*/
-K_TIMER_DEFINE(blink_timer, blink_timer_expiry, NULL);
 
 static void enter_state(enum traffic_state new_state){
     enum car_state car = car_led_color(new_state);
@@ -44,14 +41,16 @@ static void enter_state(enum traffic_state new_state){
     }else{
         printk("STATE,%u,%s,%s\n", k_uptime_get_32(), car_log(car), ped_log(ped));
     }
+
+    
 }
 
 static void controller_thread(void){
     
     // Check if leds_init() succeeded
     if (leds_init() < 0) {
-    printk("ERROR: LED initialization failed\n");
-    return;
+        printk("ERROR: LED initialization failed\n");
+        return;
     }
 
     enum traffic_state s = BOOT;        // Set the BOOT state as the initialization state
