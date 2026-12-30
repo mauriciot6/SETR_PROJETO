@@ -2,7 +2,6 @@
 #include <zephyr/drivers/gpio.h>
 #include "led.h"
 
-
 /*Device tree noodes */
 #define CAR_RED_NODE    DT_ALIAS(car_red)
 #define CAR_YELLOW_NODE DT_ALIAS(car_yellow)

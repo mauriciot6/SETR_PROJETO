@@ -5,5 +5,6 @@ target_sources(app PRIVATE
     src/fsm.c
     src/led.c
     src/controller.c
+    src/button.c
     src/main.c
 )

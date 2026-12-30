@@ -5,7 +5,8 @@
 
 /*States Times(ms)*/
 #define T_BOOT 1000
-#define T_GREEN_C 5000
+#define T_GREEN_C 3000
+#define T_GREEN_C_REQUEST 2000
 #define T_YELLOW_C 2000
 #define T_SAFE 1000
 #define T_GREEN_P 3000

@@ -1,6 +1,9 @@
 #include <zephyr/kernel.h>
 #include "fsm.h"
 #include "led.h"
+#include "button.h"
+
+extern struct k_sem request_semaphore;      /*To accesse request_semaphore outside the module where it is defined */
 
 /*Configure the thread*/
 #define CONTROLLER_STACKSIZE 1024
@@ -35,6 +38,10 @@ static void enter_state(enum traffic_state new_state){
 
     current_state = new_state;
 
+    if(button_remove_request(ped == P_GREEN) == true){          /*calls the remove_request function so that it can be removed in the event of a request*/
+        printk("EVENT,%u,PEDESTRIAN_REQUEST_SERVED\n", k_uptime_get_32());
+    }
+
     /*Log information*/
     if(current_state == BOOT){
         printk("STATE,%u,BOOT\n", k_uptime_get_32());
@@ -60,6 +67,11 @@ static void controller_thread(void){
         enter_state(s);
         // k_msleep(duration_state_ms(s)); antes de usar o timer tinha isto
         k_sem_take(&state_semaphore, K_FOREVER);    /*I use de K_FOREVER, to wait as long as needed*/
+
+        if(s == CARS_GO){
+            k_sem_take(&request_semaphore, K_MSEC(T_GREEN_C_REQUEST));  /*wait more 2 seconds or wake up and go to the nest state*/
+        }
+
         s = next_state(s);
     }
 }
